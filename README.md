@@ -25,3 +25,33 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 - **Backend** · Python, FastAPI, Django
 - **Mobile** · Flutter, Dart, Firebase
 - **Data** · MongoDB, MySQL, pandas, NumPy, scikit-learn
+
+## Engineering notes
+
+<!-- design-note:start -->
+**How could Fixly handle a report that fits two departments?**  
+One option is to give the resident a single tracking number and let staff transfer the report internally. That keeps the full history in one place and saves the resident a second submission.
+<!-- design-note:end -->
+
+<!-- code-example:start -->
+<details>
+<summary><strong>Python example</strong> · Counting product pairs in shopping baskets</summary>
+
+If a shopper buys two packs of tea and one carton of milk, that basket should count once toward the milk and tea pair. A set removes duplicates, and sorting gives the pair the same key in either order.
+
+```python
+from collections import Counter
+from itertools import combinations
+
+baskets = [["tea", "milk", "tea"], ["milk", "bread", "tea"]]
+pairs = Counter(
+    pair
+    for basket in baskets
+    for pair in combinations(sorted(set(basket)), 2)
+)
+
+assert pairs["milk", "tea"] == 2
+```
+
+</details>
+<!-- code-example:end -->
