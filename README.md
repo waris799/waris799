@@ -37,22 +37,17 @@ If a resident writes “Water is pooling on my street,” the app could ask whet
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Counting product pairs in shopping baskets</summary>
+<summary><strong>Python example</strong> · When should Fixly flag a report for review?</summary>
 
-If a shopper buys two packs of tea and one carton of milk, that basket should count once toward the milk and tea pair. A set removes duplicates, and sorting gives the pair the same key in either order.
+This example uses sample model scores. If the highest score falls below an illustrative 80% threshold, a person reviews the report before it goes to a department.
 
 ```python
-from collections import Counter
-from itertools import combinations
+def route_report(scores):
+    category, confidence = max(scores.items(), key=lambda item: item[1])
+    return category if confidence >= 0.80 else "review"
 
-baskets = [["tea", "milk", "tea"], ["milk", "bread", "tea"]]
-pairs = Counter(
-    pair
-    for basket in baskets
-    for pair in combinations(sorted(set(basket)), 2)
-)
-
-assert pairs["milk", "tea"] == 2
+assert route_report({"roads": 0.92, "drainage": 0.08}) == "roads"
+assert route_report({"roads": 0.48, "drainage": 0.52}) == "review"
 ```
 
 </details>
