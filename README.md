@@ -7,7 +7,9 @@ I build Python backends and mobile apps. I'm studying computer science at Riphah
 
 ## What I'm working on
 
-**Fixly** is my final-year project. I'm building a civic reporting app that uses AI to route complaints to the right local authority. Residents can report a problem once without having to work out which office handles it.
+**Fixly** is my final-year project in **mobile application development, AI, and machine learning**. I'm building an app that lets residents report a civic issue once, even if they don't know which local office handles it.
+
+For example, a resident could write, “There's a pothole outside my school.” I'm exploring how a machine learning model could classify that report as road damage so Fixly can send it to the local roads department.
 
 I'm also exploring whether product photos can help shoppers in local markets identify counterfeit or low-quality goods.
 
@@ -29,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could Fixly handle a report that fits two departments?**  
-One option is to give the resident a single tracking number and let staff transfer the report internally. That keeps the full history in one place and saves the resident a second submission.
+**How could Fixly handle an unclear report?**  
+If a resident writes “Water is pooling on my street,” the app could ask whether they see a leaking pipe or a blocked drain. Choosing “I'm not sure” would let them submit the report for review without guessing.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
