@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could Fixly handle an unclear report?**  
-If a resident writes “Water is pooling on my street,” the app could ask whether they see a leaking pipe or a blocked drain. Choosing “I'm not sure” would let them submit the report for review without guessing.
+**How could CGPA Studio explain why two semesters count differently?**  
+It could show the credit hours beside each semester’s GPA. A 3.00 GPA over 18 credits and a 4.00 GPA over 6 credits would give a CGPA of **3.25** because the first semester carries three times the weight.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
