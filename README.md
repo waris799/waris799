@@ -37,17 +37,18 @@ It could show the credit hours beside each semester’s GPA. A 3.00 GPA over 18 
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · When should Fixly flag a report for review?</summary>
+<summary><strong>Python example</strong> · Could a student reach a 3.50 CGPA next semester?</summary>
 
-This example uses sample model scores. If the highest score falls below an illustrative 80% threshold, a person reviews the report before it goes to a department.
+Starting with a 3.25 CGPA over 24 credits, a student would need a 4.00 GPA across the next 12 credits to reach 3.50. A target of 3.60 would require a 4.30 GPA, which exceeds the 4.00 scale.
 
 ```python
-def route_report(scores):
-    category, confidence = max(scores.items(), key=lambda item: item[1])
-    return category if confidence >= 0.80 else "review"
+def required_gpa(current_cgpa, credits_done, next_credits, target):
+    points_needed = target * (credits_done + next_credits)
+    points_earned = current_cgpa * credits_done
+    return (points_needed - points_earned) / next_credits
 
-assert route_report({"roads": 0.92, "drainage": 0.08}) == "roads"
-assert route_report({"roads": 0.48, "drainage": 0.52}) == "review"
+assert required_gpa(3.25, 24, 12, target=3.50) == 4.00
+assert required_gpa(3.25, 24, 12, target=3.60) > 4.00
 ```
 
 </details>
