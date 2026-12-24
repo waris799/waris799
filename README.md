@@ -37,18 +37,28 @@ It could test both queries on a table where two customers bought tea. For a quer
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Could a student reach a 3.50 CGPA next semester?</summary>
+<summary><strong>Python example</strong> · Checking a SQL rewrite with SQLite</summary>
 
-Starting with a 3.25 CGPA over 24 credits, a student would need a 4.00 GPA across the next 12 credits to reach 3.50. A target of 3.60 would require a 4.30 GPA, which exceeds the 4.00 scale.
+On this sample, replacing `OR` with `IN` keeps both tea purchases. Adding `DISTINCT` hides one. Python's `Counter` makes the difference visible by counting each result row.
 
 ```python
-def required_gpa(current_cgpa, credits_done, next_credits, target):
-    points_needed = target * (credits_done + next_credits)
-    points_earned = current_cgpa * credits_done
-    return (points_needed - points_earned) / next_credits
+import sqlite3
+from collections import Counter
 
-assert required_gpa(3.25, 24, 12, target=3.50) == 4.00
-assert required_gpa(3.25, 24, 12, target=3.60) > 4.00
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE sales (item TEXT)")
+db.execute("INSERT INTO sales VALUES ('tea'), ('milk'), ('tea'), ('rice')")
+
+def rows(sql):
+    return Counter(db.execute(sql))
+
+original = rows("SELECT item FROM sales WHERE item = 'tea' OR item = 'milk'")
+rewrite = rows("SELECT item FROM sales WHERE item IN ('tea', 'milk')")
+lossy = rows("SELECT DISTINCT item FROM sales WHERE item IN ('tea', 'milk')")
+
+assert original == rewrite
+assert original != lossy
+db.close()
 ```
 
 </details>
