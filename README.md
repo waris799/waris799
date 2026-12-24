@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could CGPA Studio explain why two semesters count differently?**  
-It could show the credit hours beside each semester’s GPA. A 3.00 GPA over 18 credits and a 4.00 GPA over 6 credits would give a CGPA of **3.25** because the first semester carries three times the weight.
+**How could the SQL Query Optimizer Simulator catch a rewrite that drops a sale?**  
+It could test both queries on a table where two customers bought tea. For a query without `ORDER BY`, the simulator could ignore row order and check that tea still appears twice.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
