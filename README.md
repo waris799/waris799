@@ -37,28 +37,25 @@ The app could keep the latest revision number for each request. If revision 3 cl
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Checking a SQL rewrite with SQLite</summary>
+<summary><strong>Python example</strong> · Handling delayed blood donation alerts</summary>
 
-On this sample, replacing `OR` with `IN` keeps both tea purchases. Adding `DISTINCT` hides one. Python's `Counter` makes the difference visible by counting each result row.
+Each request has its own revision history. Keeping the highest revision per request lets `R2` stay open without letting a delayed alert reopen `R1`.
 
 ```python
-import sqlite3
-from collections import Counter
+def latest_requests(alerts):
+    latest = {}
+    for request_id, revision, status in alerts:
+        if request_id not in latest or revision > latest[request_id][0]:
+            latest[request_id] = (revision, status)
+    return latest
 
-db = sqlite3.connect(":memory:")
-db.execute("CREATE TABLE sales (item TEXT)")
-db.execute("INSERT INTO sales VALUES ('tea'), ('milk'), ('tea'), ('rice')")
+alerts = [
+    ("R1", 3, "closed"),
+    ("R2", 1, "open"),
+    ("R1", 2, "open"),
+]
 
-def rows(sql):
-    return Counter(db.execute(sql))
-
-original = rows("SELECT item FROM sales WHERE item = 'tea' OR item = 'milk'")
-rewrite = rows("SELECT item FROM sales WHERE item IN ('tea', 'milk')")
-lossy = rows("SELECT DISTINCT item FROM sales WHERE item IN ('tea', 'milk')")
-
-assert original == rewrite
-assert original != lossy
-db.close()
+assert latest_requests(alerts) == {"R1": (3, "closed"), "R2": (1, "open")}
 ```
 
 </details>
