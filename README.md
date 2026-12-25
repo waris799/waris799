@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could the SQL Query Optimizer Simulator catch a rewrite that drops a sale?**  
-It could test both queries on a table where two customers bought tea. For a query without `ORDER BY`, the simulator could ignore row order and check that tea still appears twice.
+**How could the Blood Donation App handle alerts that arrive out of order?**  
+The app could keep the latest revision number for each request. If revision 3 closes a request and revision 2 arrives later, the app would ignore the older update so donors still see the request as closed.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
