@@ -37,25 +37,21 @@ It could show lift alongside the basket count. If 10% of all baskets contain hon
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Handling delayed blood donation alerts</summary>
+<summary><strong>Python example</strong> · Calculating lift for tea and honey</summary>
 
-Each request has its own revision history. Keeping the highest revision per request lets `R2` stay open without letting a delayed alert reopen `R1`.
+Of 100 baskets, 20 contain tea and 10 contain honey. If shoppers chose the two independently, we'd expect 2 baskets with both. Seeing 6 instead gives a lift of 3.
 
 ```python
-def latest_requests(alerts):
-    latest = {}
-    for request_id, revision, status in alerts:
-        if request_id not in latest or revision > latest[request_id][0]:
-            latest[request_id] = (revision, status)
-    return latest
+def lift(*, total, first, second, both):
+    if not (0 < first <= total and 0 < second <= total):
+        raise ValueError("Each product must appear in at least one basket.")
+    if not max(0, first + second - total) <= both <= min(first, second):
+        raise ValueError("Inconsistent basket counts.")
+    return both * total / (first * second)
 
-alerts = [
-    ("R1", 3, "closed"),
-    ("R2", 1, "open"),
-    ("R1", 2, "open"),
-]
-
-assert latest_requests(alerts) == {"R1": (3, "closed"), "R2": (1, "open")}
+counts = dict(total=100, first=20, second=10)
+assert lift(**counts, both=6) == 3
+assert lift(**counts, both=2) == 1
 ```
 
 </details>
