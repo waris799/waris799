@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could the Blood Donation App handle alerts that arrive out of order?**  
-The app could keep the latest revision number for each request. If revision 3 closes a request and revision 2 arrives later, the app would ignore the older update so donors still see the request as closed.
+**How could the Product Co-occurrence Graph highlight products bought together unusually often?**  
+It could show lift alongside the basket count. If 10% of all baskets contain honey but 30% of baskets with tea contain honey, the tea and honey pair has a lift of **3** (30% / 10%).
 <!-- design-note:end -->
 
 <!-- code-example:start -->
