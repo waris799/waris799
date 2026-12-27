@@ -37,21 +37,28 @@ The app could assign each report a unique ID before sending it and reuse that ID
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Calculating lift for tea and honey</summary>
+<summary><strong>Python example</strong> · One Fixly ticket, even after a retry</summary>
 
-Of 100 baskets, 20 contain tea and 10 contain honey. If shoppers chose the two independently, we'd expect 2 baskets with both. Seeing 6 instead gives a lift of 3.
+In this in-memory example, sending the same report twice returns the original ticket. Reusing its ID with a different description raises an error.
 
 ```python
-def lift(*, total, first, second, both):
-    if not (0 < first <= total and 0 < second <= total):
-        raise ValueError("Each product must appear in at least one basket.")
-    if not max(0, first + second - total) <= both <= min(first, second):
-        raise ValueError("Inconsistent basket counts.")
-    return both * total / (first * second)
+from itertools import count
 
-counts = dict(total=100, first=20, second=10)
-assert lift(**counts, both=6) == 3
-assert lift(**counts, both=2) == 1
+tickets = count(1001)
+reports = {}
+
+def submit(report_id, description):
+    if report_id not in reports:
+        reports[report_id] = (description, next(tickets))
+    saved, ticket = reports[report_id]
+    if saved != description:
+        raise ValueError("This ID belongs to a different report.")
+    return ticket
+
+first = submit("R7", "Pothole on Main Road")
+retry = submit("R7", "Pothole on Main Road")
+assert first == retry == 1001
+assert len(reports) == 1
 ```
 
 </details>
