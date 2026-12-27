@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could the Product Co-occurrence Graph highlight products bought together unusually often?**  
-It could show lift alongside the basket count. If 10% of all baskets contain honey but 30% of baskets with tea contain honey, the tea and honey pair has a lift of **3** (30% / 10%).
+**What if Fixly saves a report but the resident loses signal before seeing the confirmation?**  
+The app could assign each report a unique ID before sending it and reuse that ID on retries. If the server already has the report, it could return the original tracking number without opening a second case.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
