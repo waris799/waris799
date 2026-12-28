@@ -37,28 +37,21 @@ I could keep all photos of the same physical item in one dataset split. If the f
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · One Fixly ticket, even after a retry</summary>
+<summary><strong>Python example</strong> · Checking for data leakage in product photos</summary>
 
-In this in-memory example, sending the same report twice returns the original ticket. Reusing its ID with a different description raises an error.
+Each pair contains an item ID and a photo filename. Item A appears in both sets under different filenames. Moving its second photo into training keeps the test set separate by item.
 
 ```python
-from itertools import count
+def shared_items(train, test):
+    train_ids = {item for item, photo in train}
+    test_ids = {item for item, photo in test}
+    return train_ids & test_ids
 
-tickets = count(1001)
-reports = {}
+train = [("A", "front.jpg"), ("B", "label.jpg")]
+test = [("A", "back.jpg"), ("C", "box.jpg")]
 
-def submit(report_id, description):
-    if report_id not in reports:
-        reports[report_id] = (description, next(tickets))
-    saved, ticket = reports[report_id]
-    if saved != description:
-        raise ValueError("This ID belongs to a different report.")
-    return ticket
-
-first = submit("R7", "Pothole on Main Road")
-retry = submit("R7", "Pothole on Main Road")
-assert first == retry == 1001
-assert len(reports) == 1
+assert shared_items(train, test) == {"A"}
+assert not shared_items(train + [test[0]], test[1:])
 ```
 
 </details>
