@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**What if Fixly saves a report but the resident loses signal before seeing the confirmation?**  
-The app could assign each report a unique ID before sending it and reuse that ID on retries. If the server already has the report, it could return the original tracking number without opening a second case.
+**How could I test a counterfeit detector on products it has never seen?**  
+I could keep all photos of the same physical item in one dataset split. If the front of a box appears in training and the back appears in testing, the model might recognize that particular box and earn a misleadingly high score.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
