@@ -37,21 +37,23 @@ It could leave the course out of both grade points and counted credits until the
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Checking for data leakage in product photos</summary>
+<summary><strong>Python example</strong> · Calculating CGPA while grades are pending</summary>
 
-Each pair contains an item ID and a photo filename. Item A appears in both sets under different filenames. Moving its second photo into training keeps the test set separate by item.
+Each pair holds credit hours and grade points. Checking `grade is None` skips pending results while keeping a confirmed zero in the calculation. If all grades are pending, the function returns `None`.
 
 ```python
-def shared_items(train, test):
-    train_ids = {item for item, photo in train}
-    test_ids = {item for item, photo in test}
-    return train_ids & test_ids
+def cgpa(courses):
+    points = credits = 0
+    for hours, grade in courses:
+        if grade is None:
+            continue
+        points += hours * grade
+        credits += hours
+    return points / credits if credits else None
 
-train = [("A", "front.jpg"), ("B", "label.jpg")]
-test = [("A", "back.jpg"), ("C", "box.jpg")]
-
-assert shared_items(train, test) == {"A"}
-assert not shared_items(train + [test[0]], test[1:])
+assert cgpa([(3, 4.0), (3, None)]) == 4.0
+assert cgpa([(3, 4.0), (3, 0.0)]) == 2.0
+assert cgpa([(3, None)]) is None
 ```
 
 </details>
