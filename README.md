@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could I test a counterfeit detector on products it has never seen?**  
-I could keep all photos of the same physical item in one dataset split. If the front of a box appears in training and the back appears in testing, the model might recognize that particular box and earn a misleadingly high score.
+**How could CGPA Studio handle a course while its grade is pending?**  
+It could leave the course out of both grade points and counted credits until the result arrives. A three-credit course with a confirmed F would count for three credits and zero grade points, so students could see why a pending grade and a failing grade affect CGPA differently.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
