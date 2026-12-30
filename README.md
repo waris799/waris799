@@ -37,23 +37,18 @@ A what-if preview could accept a planned grade and credit count, then show the p
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Calculating CGPA while grades are pending</summary>
+<summary><strong>Python example</strong> · Combining weighted prediction scores</summary>
 
-Each pair holds credit hours and grade points. Checking `grade is None` skips pending results while keeping a confirmed zero in the calculation. If all grades are pending, the function returns `None`.
+For an illustrative product-photo model, groups with more photos can carry more weight in the overall average score.
 
 ```python
-def cgpa(courses):
-    points = credits = 0
-    for hours, grade in courses:
-        if grade is None:
-            continue
-        points += hours * grade
-        credits += hours
-    return points / credits if credits else None
+def weighted_score(ratings):
+    total = sum(weight for score, weight in ratings)
+    return sum(score * weight for score, weight in ratings) / total if total else None
 
-assert cgpa([(3, 4.0), (3, None)]) == 4.0
-assert cgpa([(3, 4.0), (3, 0.0)]) == 2.0
-assert cgpa([(3, None)]) is None
+scores = [(0.9, 3), (0.6, 1)]
+assert abs(weighted_score(scores) - 0.825) < 1e-9
+assert weighted_score([]) is None
 ```
 
 </details>
