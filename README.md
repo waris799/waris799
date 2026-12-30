@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could CGPA Studio handle a course while its grade is pending?**  
-It could leave the course out of both grade points and counted credits until the result arrives. A three-credit course with a confirmed F would count for three credits and zero grade points, so students could see why a pending grade and a failing grade affect CGPA differently.
+**How could CGPA Studio preview the effect of an extra course?**  
+A what-if preview could accept a planned grade and credit count, then show the projected CGPA separately. Students could compare two course choices while keeping their official results unchanged.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
