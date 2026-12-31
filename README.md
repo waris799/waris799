@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could CGPA Studio preview the effect of an extra course?**  
-A what-if preview could accept a planned grade and credit count, then show the projected CGPA separately. Students could compare two course choices while keeping their official results unchanged.
+**How could Fixly show a report's progress to residents?**  
+A timeline could show when a report was received, assigned and resolved. If a repair needs another visit, the timeline could explain the delay and keep the original tracking number.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
