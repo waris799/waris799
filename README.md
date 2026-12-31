@@ -37,19 +37,20 @@ A timeline could show when a report was received, assigned and resolved. If a re
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Combining weighted prediction scores</summary>
+<summary><strong>Python example</strong> · Ordering Fixly reports by age</summary>
 
-For an illustrative product-photo model, groups with more photos can carry more weight in the overall average score.
+This illustrative example sorts open reports by minutes waiting, so the oldest appears first.
 
-```python
-def weighted_score(ratings):
-    total = sum(weight for score, weight in ratings)
-    return sum(score * weight for score, weight in ratings) / total if total else None
+\`\`\`python
+def minutes_open(reports):
+    return sorted(
+        (minutes, ticket) for ticket, minutes in reports
+    )[::-1]
 
-scores = [(0.9, 3), (0.6, 1)]
-assert abs(weighted_score(scores) - 0.825) < 1e-9
-assert weighted_score([]) is None
-```
+reports = [("F12", 15), ("F19", 42), ("F25", 8)]
+assert minutes_open(reports)[0] == (42, "F19")
+assert minutes_open([]) == []
+\`\`\`
 
 </details>
 <!-- code-example:end -->
