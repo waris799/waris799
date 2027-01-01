@@ -37,20 +37,21 @@ The app could group reminders for the same request and show the latest update. A
 
 <!-- code-example:start -->
 <details>
-<summary><strong>Python example</strong> · Ordering Fixly reports by age</summary>
+<summary><strong>Python example</strong> · Calculating a report completion rate</summary>
 
-This illustrative example sorts open reports by minutes waiting, so the oldest appears first.
+For a sample set of Fixly reports, divide the number resolved by the total. An empty list returns `None` because no rate can be calculated.
 
-\`\`\`python
-def minutes_open(reports):
-    return sorted(
-        (minutes, ticket) for ticket, minutes in reports
-    )[::-1]
+```python
+def completion_rate(reports):
+    if not reports:
+        return None
+    resolved = sum(status == "resolved" for status in reports)
+    return resolved / len(reports)
 
-reports = [("F12", 15), ("F19", 42), ("F25", 8)]
-assert minutes_open(reports)[0] == (42, "F19")
-assert minutes_open([]) == []
-\`\`\`
+statuses = ["resolved", "assigned", "resolved", "received"]
+assert completion_rate(statuses) == 0.5
+assert completion_rate([]) is None
+```
 
 </details>
 <!-- code-example:end -->
