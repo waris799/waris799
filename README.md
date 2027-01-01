@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could Fixly show a report's progress to residents?**  
-A timeline could show when a report was received, assigned and resolved. If a repair needs another visit, the timeline could explain the delay and keep the original tracking number.
+**How could the Blood Donation App help donors avoid repeated alerts?**  
+The app could group reminders for the same request and show the latest update. A change to the requested blood group could still trigger a fresh notification.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
