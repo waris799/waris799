@@ -31,8 +31,8 @@ I'm also exploring whether product photos can help shoppers in local markets ide
 ## Engineering notes
 
 <!-- design-note:start -->
-**How could the Blood Donation App help donors avoid repeated alerts?**  
-The app could group reminders for the same request and show the latest update. A change to the requested blood group could still trigger a fresh notification.
+**How could the SQL Query Optimizer Simulator explain a filter pushdown?**  
+It could show how many rows enter each stage of a sample query plan. If a filter removes most rows before a join, the preview could illustrate why the join might do less work.
 <!-- design-note:end -->
 
 <!-- code-example:start -->
